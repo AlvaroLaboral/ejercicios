@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.laboral.desin.alquilerBicicletas.AlquilerBicicletaController">
+   <top>
+      <HBox alignment="CENTER_LEFT" style="-fx-background-color: #1e3a5f;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Alquiler de bicicletas" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+         </padding>
+      </HBox>
+   </top>
+   <!-- El formulario va en LEFT: mantiene su ancho -->
+   <left>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Nuevo alquiler">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <GridPane hgap="10.0" vgap="10.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="-Infinity" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="280.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+              </rowConstraints>
+               <children>
+                  <Label text="Cliente:" />
+                  <Label text="DNI:" GridPane.rowIndex="1" />
+                  <Label text="Fecha:" GridPane.rowIndex="2" />
+                  <Label text="Bicicleta:" GridPane.rowIndex="3" />
+                  <Label text="Horas:" GridPane.rowIndex="4" />
+                  <Label text="Extras:" GridPane.rowIndex="5" />
+                  <Label text="Seguro:" GridPane.rowIndex="6" />
+                  <TextField fx:id="txtCliente" promptText="Nombre y apellidos" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtDni" promptText="12345678A" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <tooltip>
+                        <Tooltip text="8 números y una letra" />
+                     </tooltip>
+                  </TextField>
+                  <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cmbBici" maxWidth="1.7976931348623157E308" promptText="Elige una bicicleta" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Spinner fx:id="spnHoras" prefWidth="80.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <HBox spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                     <children>
+                        <CheckBox fx:id="chkCasco" mnemonicParsing="false" text="Casco (+2 €)" />
+                        <CheckBox fx:id="chkCandado" mnemonicParsing="false" text="Candado (+1 €)" />
+                     </children>
+                  </HBox>
+                  <HBox spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                     <children>
+                        <RadioButton fx:id="rbBasico" mnemonicParsing="false" selected="true" text="Básico">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="tgSeguro" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbCompleto" mnemonicParsing="false" text="Completo (+3 €)" toggleGroup="$tgSeguro" />
+                     </children>
+                  </HBox>
+               </children>
+            </GridPane>
+            <Label fx:id="lblTotal" text="Importe: 0,00 €">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="lblMensaje" wrapText="true" />
+            <!-- Hueco que empuja los botones al fondo -->
+            <Region VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+               <children>
+                  <Button fx:id="btnLimipiar" cancelButton="true" minWidth="-Infinity" mnemonicParsing="false" onAction="#onLimpiar" text="Limpiar" />
+                  <Button fx:id="btnAlquilar" defaultButton="true" minWidth="-Infinity" mnemonicParsing="false" onAction="#onAlquilar" text="Añadir alquiler" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </left>
+   <!-- La lista va en CENTER: es lo que crece al estirar -->
+   <center>
+      <VBox spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Alquileres registrados">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+            <!-- Solo la lista crece en vertical -->
+            <ListView fx:id="lvAlquileres" prefWidth="420.0" VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label fx:id="lblAlquleres" text="0 alquileres" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <!-- Sin disable fijo: lo controla el binding del controlador -->
+                  <Button fx:id="btnEliminar" minWidth="-Infinity" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

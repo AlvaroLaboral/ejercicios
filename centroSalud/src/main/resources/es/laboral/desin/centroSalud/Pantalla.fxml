@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.laboral.desin.centroSalud.AdminController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu fx:id="menuArchivo" text="_Archivo">
+            <items>
+                  <MenuItem fx:id="miCerrarSesion" mnemonicParsing="false" text="Cerrar sesión">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="L" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
+                     </accelerator>
+                  </MenuItem>
+                  <SeparatorMenuItem mnemonicParsing="false" />
+              <MenuItem fx:id="miSalir" mnemonicParsing="false" text="Salir">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="Q" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
+                     </accelerator>
+                  </MenuItem>
+            </items>
+          </Menu>
+          <Menu fx:id="menuUsuarios" text="_Usuarios">
+            <items>
+              <MenuItem fx:id="miNuevoUsuario" mnemonicParsing="false" text="Nuevo usuario">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="N" control="UP" meta="UP" shift="UP" shortcut="DOWN" />
+                     </accelerator>
+                  </MenuItem>
+                  <MenuItem fx:id="miEditarUsuario" mnemonicParsing="false" text="Editar usuario">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="F2" control="UP" meta="UP" shift="UP" shortcut="ANY" />
+                     </accelerator>
+                  </MenuItem>
+                  <MenuItem fx:id="miEliminarUsuario" mnemonicParsing="false" text="Eliminar Usuario">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="DELETE" control="UP" meta="UP" shift="UP" shortcut="ANY" />
+                     </accelerator>
+                  </MenuItem>
+            </items>
+          </Menu>
+          <Menu text="_Ver">
+               <items>
+                  <CheckMenuItem fx:id="cmiBarraEstado" mnemonicParsing="false" selected="true" text="Barra de estado" />
+               </items>
+          </Menu>
+            <Menu fx:id="menuAyuda" text="A_yuda">
+              <items>
+                <MenuItem fx:id="miAcercaDe" mnemonicParsing="false" text="Acerca de" />
+              </items>
+            </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label text="Gestion de usuarios">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="53.0" prefWidth="432.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <children>
+                        <Label mnemonicParsing="true" text="_Buscar" />
+                        <TextField fx:id="txtBuscar" promptText="Usuario o nombre" />
+                     </children>
+                     <padding>
+                        <Insets bottom="8.0" top="2.0" />
+                     </padding>
+                  </HBox>
+               </children>
+            </HBox>
+            <TableView fx:id="tblUsuarios" prefHeight="334.0" prefWidth="580.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colUsuario" prefWidth="106.66668701171875" text="Usuario" />
+                <TableColumn fx:id="colNombre" prefWidth="134.6666259765625" text="Nombre" />
+                  <TableColumn fx:id="colRol" prefWidth="114.0" text="Rol" />
+                  <TableColumn fx:id="colActivo" prefWidth="79.3333740234375" text="Activo" />
+              </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" prefHeight="73.0" prefWidth="580.0" spacing="8.0">
+               <children>
+                  <Button fx:id="btnNuevoUsuario" text="_Nuevo usuario..." />
+                  <Button disable="true" text="_Editar..." />
+                  <Button fx:id="btnEliminar" disable="true" text="E_liminar" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefHeight="1.0" prefWidth="600.0" style="-fx-border-color: #d0d0d0 transparent transparent transparent;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="526.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="lblSesion" text="Sesion: admin (Administracion)" />
+               </children>
+               <padding>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </padding>
+            </HBox>
+            <Label fx:id="lblUsuarios" prefHeight="28.0" prefWidth="95.0" text="4 usuarios">
+               <padding>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </padding>
+            </Label>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

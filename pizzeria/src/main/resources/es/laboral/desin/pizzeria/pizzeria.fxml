@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="450.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="es.laboral.desin.pizzeria.PizzeriaController">
+   <top>
+      <HBox alignment="CENTER" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Nuevo pedido">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+         </children>
+         <BorderPane.margin>
+            <Insets top="15.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+   <center>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <GridPane hgap="10.0" vgap="10.0" VBox.vgrow="ALWAYS">
+              <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="-Infinity" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints valignment="TOP" vgrow="ALWAYS" />
+              </rowConstraints>
+               <children>
+                  <Label text="Nombre:" />
+                  <Label text="Telefono:" GridPane.rowIndex="1" />
+                  <Label text="Pizza:" GridPane.rowIndex="2" />
+                  <Label text="Tamaño:" GridPane.rowIndex="3" />
+                  <Label text="Extras:" GridPane.rowIndex="4" />
+                  <Label text="Cantidad:" GridPane.rowIndex="5" />
+                  <Label text="Entrega:" GridPane.rowIndex="6" />
+                  <Label text="Dirección" GridPane.rowIndex="7" />
+                  <Label text="Comentarios:" GridPane.rowIndex="8" />
+                  <TextField fx:id="txtNombre" promptText="Nombre del cliente" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtTelefono" promptText="600123456" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <tooltip>
+                        <Tooltip text="9 números, sin espacios" />
+                     </tooltip>
+                  </TextField>
+                  <ComboBox fx:id="cmbPizza" maxWidth="1.7976931348623157E308" promptText="Elije una pizza" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                     <children>
+                        <RadioButton fx:id="rbMediana" mnemonicParsing="false" selected="true" text="Mediana">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="tgTamano" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbFamiliar" mnemonicParsing="false" text="Familiar (+4 €)" toggleGroup="$tgTamano" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                     <children>
+                        <CheckBox fx:id="chkQueso" mnemonicParsing="false" text="Extra de queso" />
+                        <CheckBox fx:id="chkBacon" mnemonicParsing="false" text="Bacon" />
+                        <CheckBox fx:id="chkChampiniones" mnemonicParsing="false" text="Champiñones" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                     <children>
+                        <RadioButton fx:id="rbRecoger" mnemonicParsing="false" selected="true" text="Recoger en tienda">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="tgEntrega" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbDomicilio" mnemonicParsing="false" text="A domicilio (+2,50 €)" toggleGroup="$tgEntrega" />
+                     </children>
+                  </HBox>
+                  <Spinner fx:id="spnCantidad" editable="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <TextField fx:id="txtDireccion" disable="true" promptText="Calle, número, piso" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  <TextArea fx:id="txtComentarios" prefRowCount="4" promptText="Alergias, timbre, etc" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+               </children>
+            </GridPane>
+            <HBox alignment="CENTER_RIGHT" spacing="8.0">
+               <children>
+                  <HBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="lblMensaje" style="-fx-text-fill: red;" wrapText="true" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblTotal" text="Total: 0,00 €">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="btnLimpiar" cancelButton="true" mnemonicParsing="false" onAction="#onLimpiar" text="Limpiar" />
+                  <Button fx:id="btnPedido" defaultButton="true" mnemonicParsing="false" onAction="#onHacerPedido" text="Hacer pedido" />
+               </children>
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>
